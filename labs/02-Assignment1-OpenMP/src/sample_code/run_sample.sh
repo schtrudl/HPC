@@ -5,6 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --output=sample_out.log
+# prepreči hyperthreading (allociral bo 8 polnih corov - 16 threadov)
 #SBATCH --hint=nomultithread
 
 # Set OpenMP environment variables for thread placement and binding    

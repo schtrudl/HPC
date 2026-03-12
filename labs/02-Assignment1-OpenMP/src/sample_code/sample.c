@@ -25,8 +25,8 @@ void copy_image(unsigned char *image_out, const unsigned char *image_in, const s
         printf("Using %d threads.\n", omp_get_num_threads());
 
         int tid = omp_get_thread_num();
-        int cpu = sched_getcpu();
-        int node = numa_node_of_cpu(cpu);
+        int cpu = sched_getcpu(); // na kermu core
+        int node = numa_node_of_cpu(cpu); // numa domena
 
         #pragma omp critical
         printf("Thread %d -> CPU %d NUMA %d\n", tid, cpu, node);
